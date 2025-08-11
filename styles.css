@@ -1,0 +1,246 @@
+:root {
+  --bg: #0b0614;                 /* outer background (keep dark) */
+  --panel: #171129;              /* legacy dark panel */
+  --panel-2: #1F1740;
+  --primary: #d2cedc;            /* purple */
+  --primary-600: #cecbd4;
+  --primary-700: #b3afc0;
+  --text: #EDEAFF;               /* light text for dark background */
+  --muted: #B9B3D9;
+  --accent: #ffb86b;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --radius: 16px;
+  --shadow: 0 14px 40px rgba(42, 11, 104, 0.35);
+  --white: #ffffff;              /* chat surface */
+  --ink: #000000;               /* black ink for white surface */
+  --ink-muted: #5b556e;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1000px 500px at 100% 0%, rgba(138,92,255,0.15), transparent 60%),
+              radial-gradient(800px 400px at 0% 20%, rgba(90,50,214,0.18), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.4;
+}
+
+#app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+}
+
+.logo {
+  font-size: 28px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-700));
+  box-shadow: var(--shadow);
+}
+
+.titles h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+}
+.titles .subtitle {
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.chat { padding: 0 16px 16px; }
+
+.messages {
+  height: calc(100vh - 185px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--white);                    /* WHITE chat panel */
+  color: var(--ink);                           /* dark text inside */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 15px 35px rgba(10, 10, 20, 0.35),        /* 3D lift */
+    0 8px 18px rgba(90, 50, 214, 0.12);        /* purple glow */
+  position: relative;
+  backdrop-filter: saturate(120%);
+}
+
+/* Animated purple accent ring around the chat surface */
+.messages::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: conic-gradient(from 0deg, rgba(138,92,255,0.0), rgba(138,92,255,0.35), rgba(138,92,255,0.0));
+  filter: blur(14px);
+  z-index: -1;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bubble {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-700));
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(90,50,214,0.35);
+}
+
+.msg {
+  max-width: 75ch;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;                         /* clear white bubbles */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #000000;                              /* black text */
+  box-shadow: 0 10px 20px rgba(16, 10, 40, 0.1);
+  transform-style: preserve-3d;
+}
+
+.bubble.user .msg {
+  background: #ffffff;                         /* also white for consistency */
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.bubble.bot .msg {
+  background: #ffffff;
+  border-color: rgba(0,0,0,0.08);
+}
+
+.bubble .name {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+/* Enter animation for each bubble */
+.bubble { animation: pop-in 280ms cubic-bezier(.2,.8,.2,1); }
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.composer {
+  padding: 14px 16px 18px;
+  background: linear-gradient(180deg, rgba(31,23,64,0.55), rgba(11,6,20,0.9));
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+#form {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+#input {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.9);
+  color: var(--ink);
+  outline: none;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.send {
+  height: 46px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-700));
+  box-shadow: 0 10px 20px rgba(90,50,214,0.35);
+  font-weight: 600;
+}
+.send:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.send:active { transform: translateY(1px); }
+
+.typing {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--primary);
+  opacity: 0.5;
+  animation: blink 1s infinite ease-in-out;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.time {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.bubble.user { justify-items: start; }
+.bubble.bot { justify-items: start; }
+
+.messages::-webkit-scrollbar { width: 10px; }
+.messages::-webkit-scrollbar-thumb {
+  background: rgba(138,92,255,0.55);
+  border-radius: 8px;
+}
+.messages::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.06);
+}
+
+@media (max-width: 960px) {
+  #app { max-width: 100%; padding: 0 8px; }
+  .messages { height: calc(100vh - 210px); border-radius: 18px; padding: 12px; }
+}
+
+@media (max-width: 640px) {
+  .app-header { padding: 14px 12px; }
+  .logo { width: 40px; height: 40px; font-size: 24px; }
+  #form { grid-template-columns: 40px 1fr auto; gap: 8px; }
+  #input, .send { height: 44px; }
+}
+

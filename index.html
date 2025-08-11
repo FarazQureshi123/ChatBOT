@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="logo">🤖</div>
+        <div class="titles">
+          <h1>AI Assistant</h1>
+          <p class="subtitle">Ask anything. Get instant answers.</p>
+        </div>
+      </header>
+
+      <main class="chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </main>
+
+      <footer class="composer">
+        <form id="form" autocomplete="off">
+          <button type="button" id="emoji-user" class="avatar" title="You">🧑‍💻</button>
+          <input id="input" type="text" placeholder="Type your message..." required />
+          <button id="send" type="submit" class="send">Send</button>
+        </form>
+      </footer>
+    </div>
+
+    
+
+
+
+    <!-- Update the Socket.IO script to use a specific version from CDN -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <audio id="pop-sound" preload="auto">
+      <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" type="audio/mpeg">
+    </audio>
+    <script src="main.js"></script>
+  </body>
+</html>
+
